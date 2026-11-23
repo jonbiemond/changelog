@@ -6,7 +6,15 @@ readme = "README.md"
 requires-python = ">=3.15"
 dependencies = [
     "django>=6.1.3",
+    "python-dotenv>=1.2.4",
 ]
+
+[project.scripts]
+changelog = "changelog:main"
+
+[build-system]
+requires = ["uv_build>=0.13.9,<0.14"]
+build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
@@ -17,10 +25,15 @@ dev = [
     "ruff>=0.17.6",
 ]
 
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "src.changelog.settings"
+
 [tool.ruff]
 lint.select = ["ALL"]
 
 lint.ignore = [
+    "COM812", # Missing trailing comma. Conflicts with ruff format.
+    "CPY001", # Copyright notice.
     "D203", # Incorrect blank line before class. Incompatible with D211.
     "D212", # Multi line summary, second line. Incompatible with D213.
 ]
