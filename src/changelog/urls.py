@@ -17,4 +17,8 @@ Including another URLconf
 
 """
 
-urlpatterns = []
+from django.urls import include, path
+
+urlpatterns = [
+    path("", include("changelog.core.urls")),
+]
