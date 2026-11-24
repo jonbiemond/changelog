@@ -20,6 +20,7 @@ build-backend = "uv_build"
 dev = [
     "django-stubs>=6.1.2",
     "djlint>=1.54.0",
+    "factory-boy>=3.3.3",
     "prek>=0.5.11",
     "pytest>=9.2.0",
     "pytest-django>=4.14.0",
@@ -36,6 +37,7 @@ lint.select = ["ALL"]
 lint.ignore = [
     "COM812", # Missing trailing comma. Conflicts with ruff format.
     "CPY001", # Copyright notice.
+    "D106", # Missing docstring in public nested class. 
     "D203", # Incorrect blank line before class. Incompatible with D211.
     "D212", # Multi line summary, second line. Incompatible with D213.
 ]
@@ -45,4 +47,9 @@ lint.ignore = [
     "ANN001", # Missing type annotations for function arguments.
     "ANN201", # Missing return type annotation.
     "S101", # Use of assert.
+]
+"**/migrations/*.py" = [
+    "D100", # Missing docstring in module.
+    "D101", # Missing docstring in class.
+    "RUF012", # ignore mutable class attributes
 ]
