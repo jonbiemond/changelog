@@ -15,6 +15,7 @@
 
 {% for post in posts %}
   <hr>
-  {{ post.message }}
+  {{ post.message }} <br>
+  {{ post.created_at }}
 {% endfor %}
 {% endblock content %}

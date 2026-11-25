@@ -1,16 +1,22 @@
 """Integration tests asserting views return the expected response."""
 
+import datetime as dt
 from http import HTTPStatus
+from zoneinfo import ZoneInfo
 
 import pytest
+import time_machine
 from django.urls import reverse
 from pytest_django.asserts import assertContains
 
 from changelog.core.models import Post
 from tests.factories import PostFactory
 
+utc_tz = ZoneInfo("UTC")
+
 
 @pytest.mark.django_db
+@time_machine.travel(dt.datetime(2026, 11, 25, 8, tzinfo=utc_tz))
 def test_get_response(client):
     """The response is okay and contains the expected content."""
     post = PostFactory.create()
@@ -18,6 +24,7 @@ def test_get_response(client):
     assert response.status_code == HTTPStatus.OK
     assertContains(response, "form")
     assertContains(response, post.message)
+    assertContains(response, "Nov. 25, 2026, 8 a.m.")
 
 
 @pytest.mark.django_db
