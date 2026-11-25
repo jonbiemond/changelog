@@ -7,6 +7,12 @@
   This is my toy Django project where I can mess around and try new things.
 </p>
 
+<form method="post">
+  {% csrf_token %}
+  {{ form }}
+  <input type="submit" value="Submit">
+</form>
+
 {% for post in posts %}
   <hr>
   {{ post.message }}
