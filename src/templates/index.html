@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Changelog</h1>
+<p>
+  A development history of this very website.
+  This is my toy Django project where I can mess around and try new things.
+</p>
+
+{% for post in posts %}
+  <hr>
+  {{ post.message }}
+{% endfor %}
+{% endblock content %}
