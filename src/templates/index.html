@@ -17,5 +17,9 @@
   <hr>
   {{ post.message }} <br>
   {{ post.created_at }}
+  <form action="{% url "post-delete" post.pk %}" method="post">
+    {% csrf_token %}
+    <input type="submit" value="Delete">
+  </form>
 {% endfor %}
 {% endblock content %}
