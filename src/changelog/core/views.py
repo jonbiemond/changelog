@@ -2,6 +2,7 @@
 
 from django.shortcuts import redirect, render
 from django.urls import reverse
+from django.views.decorators.http import require_http_methods
 lazy from django.core.handlers.wsgi import WSGIRequest
 lazy from django.http import HttpResponse
 
@@ -27,3 +28,11 @@ def index(request: WSGIRequest) -> HttpResponse:
         return redirect(reverse("index"))
 
     return render(request, template_name=template, context=context)
+
+
+@require_http_methods(["POST"])
+def post_delete(request: WSGIRequest, pk: int) -> HttpResponse:
+    """Delete a Post instance."""
+    _ = request
+    Post.objects.filter(pk=pk).delete()
+    return redirect(reverse("index"))

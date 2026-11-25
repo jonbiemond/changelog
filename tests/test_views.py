@@ -44,3 +44,28 @@ def test_post_invalid_data(client):
     response = client.post(reverse("index"), data=data)
     assert response.status_code == HTTPStatus.OK
     assert Post.objects.count() == 0
+
+
+@pytest.mark.django_db
+def test_delete_post(client):
+    """The response redirects and deletes the Post instance."""
+    post = PostFactory.create()
+    response = client.post(reverse("post-delete", kwargs={"pk": post.pk}))
+    assert response.status_code == HTTPStatus.FOUND
+    assert response.url == reverse("index")
+    assert not Post.objects.filter(pk=post.pk)
+
+
+@pytest.mark.django_db
+def test_delete_post_only_accepts_post_requests(client):
+    """The response is not allowed."""
+    response = client.get(reverse("post-delete", kwargs={"pk": 1}))
+    assert response.status_code == HTTPStatus.METHOD_NOT_ALLOWED
+
+
+@pytest.mark.django_db
+def test_delete_non_existant_post(client):
+    """The response redirects."""
+    response = client.post(reverse("post-delete", kwargs={"pk": 0}))
+    assert response.status_code == HTTPStatus.FOUND
+    assert response.url == reverse("index")
