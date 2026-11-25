@@ -47,6 +47,7 @@ MIDDLEWARE = [
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
+    "changelog.core.middleware.TimezoneMiddleware",
 ]
 
 ROOT_URLCONF = "changelog.urls"

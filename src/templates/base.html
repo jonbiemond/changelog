@@ -11,5 +11,9 @@
       {% block content %}
       {% endblock content %}
     </main>
+    <script>
+      const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      document.cookie = "timezone=" + timezone;
+    </script>
   </body>
 </html>
