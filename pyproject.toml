@@ -19,7 +19,7 @@ build-backend = "uv_build"
 [dependency-groups]
 dev = [
     "django-stubs>=6.1.2",
-    "djlint>=1.54.0",
+    "djangofmt>=1.2.0",
     "factory-boy>=3.3.3",
     "prek>=0.5.11",
     "pytest>=9.2.0",
@@ -54,3 +54,7 @@ lint.ignore = [
     "D101", # Missing docstring in class.
     "RUF012", # ignore mutable class attributes
 ]
+
+[tool.djangofmt]
+line-length = 120
+indent-width = 2

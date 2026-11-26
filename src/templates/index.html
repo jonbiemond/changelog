@@ -1,25 +1,25 @@
 {% extends "base.html" %}
 
 {% block content %}
-<h1>Changelog</h1>
-<p>
-  A development history of this very website.
-  This is my toy Django project where I can mess around and try new things.
-</p>
+  <h1>Changelog</h1>
+  <p>
+    A development history of this very website. This is my toy Django project where I can mess around and try new
+    things.
+  </p>
 
-<form method="post">
-  {% csrf_token %}
-  {{ form }}
-  <input type="submit" value="Submit">
-</form>
-
-{% for post in posts %}
-  <hr>
-  {{ post.message }} <br>
-  {{ post.created_at }}
-  <form action="{% url "post-delete" post.pk %}" method="post">
+  <form method="post">
     {% csrf_token %}
-    <input type="submit" value="Delete">
+    {{ form }}
+    <input type="submit" value="Submit">
   </form>
-{% endfor %}
+
+  {% for post in posts %}
+    <hr>
+    {{ post.message }} <br>
+    {{ post.created_at }}
+    <form action="{% url "post-delete" post.pk %}" method="post">
+      {% csrf_token %}
+      <input type="submit" value="Delete">
+    </form>
+  {% endfor %}
 {% endblock content %}
