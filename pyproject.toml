@@ -28,6 +28,9 @@ dev = [
     "time-machine>=3.6.0",
     "ty>=0.0.108",
 ]
+prod = [
+    "gunicorn>=27.0.1",
+]
 
 [tool.pytest.ini_options]
 DJANGO_SETTINGS_MODULE = "src.changelog.settings"
