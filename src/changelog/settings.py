@@ -12,6 +12,7 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 
 import os
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from dotenv import load_dotenv
 
@@ -29,8 +30,11 @@ SECRET_KEY = os.environ["SECRET_KEY"]
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = os.getenv("DEBUG", "False") == "True"
 
-ALLOWED_HOSTS = os.environ["ALLOWED_HOSTS"].split(",")
-
+WEBSITE_URL = os.getenv("WEBSITE_URL", default="http://localhost:8000").rstrip("/")
+ALLOWED_HOSTS = [urlsplit(WEBSITE_URL).hostname, "localhost", "127.0.0.1"]
+CSRF_TRUSTED_ORIGINS = [WEBSITE_URL]
+SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+SESSION_COOKIE_SECURE = CSRF_COOKIE_SECURE = WEBSITE_URL.startswith("https://")
 
 # Application definition
 
