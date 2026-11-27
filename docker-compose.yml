@@ -7,3 +7,8 @@ services:
       - "8000:8000"
     env_file:
       - .env
+    volumes:
+      - sqlite_data:/app/database
+
+volumes:
+  sqlite_data:

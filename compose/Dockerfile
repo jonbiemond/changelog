@@ -19,8 +19,8 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 FROM python:3.15-slim
  
 RUN useradd -m -r appuser && \
-   mkdir /app && \
-   chown -R appuser /app
+   mkdir -p /app/database && \
+   chown -R appuser:appuser /app
  
 WORKDIR /app
  
