@@ -2,7 +2,7 @@
 
 {% block content %}
   <h1>Changelog</h1>
-  <p>
+  <p class="post-body">
     A development history of this very website. This is my toy Django project where I can mess around and try new
     things. View the <a href="https://codeberg.org/jonbiemond/changelog"> source code on Codeberg</a>.
   </p>
@@ -10,16 +10,28 @@
   <form method="post">
     {% csrf_token %}
     {{ form }}
-    <input type="submit" value="Submit">
+    <input type="submit" value="Submit" class="button">
   </form>
+  <hr>
 
   {% for post in posts %}
-    <hr>
-    {{ post.message }} <br>
-    {{ post.created_at }}
-    <form action="{% url "post-delete" post.pk %}" method="post">
-      {% csrf_token %}
-      <input type="submit" value="Delete">
-    </form>
+    <div class="post">
+      <p class="post-body">
+        {{ post.message }}
+      </p>
+      <div>
+        <ul class="post-footer-items">
+          <li>
+            <i>{{ post.created_at }}</i>
+          </li>
+          <li>
+            <form action="{% url "post-delete" post.pk %}" method="post">
+              {% csrf_token %}
+              <input type="submit" value="Delete" class="submit-link">
+            </form>
+          </li>
+        </ul>
+      </div>
+    </div>
   {% endfor %}
 {% endblock content %}

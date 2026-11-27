@@ -1,0 +1,228 @@
+:root {
+  --color-light-primary: #111;
+  --color-light-secondary: #333;
+  --color-light-background: #fff;
+  --color-light-tertiary: #4966c9;
+  --color-light-input-background: rgb(233 233 233);
+  --color-light-post-background: rgb(215 215 215);
+  --color-light-button-hover: rgb(180, 180, 180);
+  --color-light-filtering: 0%;
+
+  --color-dark-primary: rgb(255, 255, 255);
+  --color-dark-secondary: rgb(175, 175, 175);
+  --color-dark-background: #171717;
+  --color-dark-tertiary: #7e9cff;
+  --color-dark-input-background: rgb(233 233 233);
+  --color-dark-post-background: rgb(80 80 80);
+  --color-dark-button-hover: rgb(60, 60, 60);
+  --color-dark-filtering: 100%;
+
+  --primary: var(--color-light-primary);
+  --secondary: var(--color-light-secondary);
+  --tertiary: var(--color-light-tertiary);
+  --background: var(--color-light-background);
+  --input-background: var(--color-light-input-background);
+  --post-background: var(--color-light-post-background);
+  --button-hover: var(--color-light-button-hover);
+  --image-filtering: var(--color-light-filtering);
+  --base-font: system-ui, helvetica, ubuntu, roboto, "segoe ui", sans-serif;
+  --fancy-font: Avenir, Montserrat, Corbel, 'URW Gothic', source-sans-pro, sans-serif;
+  --code-font: ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas,
+    'DejaVu Sans Mono', monospace;
+}
+
+body {
+  color: var(--primary);
+  background-color: var(--background);
+  font-family: var(--base-font);
+  margin: 0 auto;
+  --font-size: 1rem;
+  font-size: var(--font-size);
+  padding-top: 20px;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 500;
+  font-family: var(--fancy-font);
+  color: var(--primary);
+}
+
+.post {
+  background-color: var(--post-background);
+  padding: 10px;
+  margin-bottom: 20px;
+}
+
+.post-body {
+  margin-block-start: 0;
+}
+
+.post-body a {
+  color: var(--tertiary);
+  text-decoration: none;
+}
+
+.post-body a:hover {
+  text-decoration: underline;
+}
+
+.post-footer-items {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  list-style: none;
+  margin-block-end: 0;
+  padding-inline-start: 0;
+}
+
+.post-footer-item {
+  display: flex;
+  align-items: center;
+}
+
+.container {
+  max-width: 640px;
+  padding-left: 20px;
+  padding-right: 20px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.no-top > :first-child {
+  margin-top: 0;
+  line-height: 1.25;
+}
+
+.vertical-spacing {
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+
+header {
+  letter-spacing: -0.009em;
+}
+
+header h1 {
+  font-size: 1.1rem;
+  font-family: var(--fancy-font);
+  margin: 0 0 0.5em 0;
+}
+
+a {
+  color: var(--primary);
+  text-decoration-skip-ink: auto;
+  text-decoration: underline;
+}
+
+hr {
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+.nu a {
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+.nu a:hover {
+  text-decoration: underline;
+  color: var(--tertiary);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --primary: var(--color-dark-primary);
+    --secondary: var(--color-dark-secondary);
+    --tertiary: var(--color-dark-tertiary);
+    --background: var(--color-dark-background);
+    --input-background: var(--color-dark-input-background);
+    --post-background: var(--color-dark-post-background);
+    --button-hover: var(--color-dark-button-hover);
+    --image-filtering: var(--color-dark-filtering);
+    --code-color: var(--color-dark-code);
+    --code-background: var(--color-dark-code-background);
+  }
+
+  img.companies {
+    filter: invert(100%);
+  }
+}
+
+.grayed-out {
+  color: var(--secondary);
+}
+
+.highlighted {
+  color: var(--tertiary);
+  font-weight: bold;
+}
+
+.underlined {
+  text-decoration: underline !important;
+}
+
+.visually-hidden { 
+    border: 0;
+    padding: 0;
+    margin: 0;
+    position: absolute !important;
+    height: 1px; 
+    width: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+input {
+    fontfamily: var(--base-font);
+    font-size: 1.2rem;
+}
+
+.submit-link {
+    font-size: 1rem;
+    border-style: none;
+    color: var(--tertiary);
+    background-color: var(--post-background);
+}
+
+.submit-link:hover {
+  text-decoration: underline;
+}
+
+.button {
+    width: 100%;
+    height: 2rem;
+    border-style: none;
+    border-radius: 2px;
+    color: var(--primary);
+    background-color: var(--post-background);
+}
+
+.button:hover {
+    background-color: var(--button-hover);
+}
+
+textarea {
+    width: 100%;
+    height: 10rem;
+    resize: none;
+    border-radius: 2px;
+    border: 0px;
+    padding: 10px;
+    box-sizing: border-box;
+    background-color: var(--input-background);
+    font: inherit;
+    font-size: 1.1rem;
+}
+
+textarea:focus-visible {
+    outline: none;
+}
