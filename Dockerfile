@@ -1,3 +1,6 @@
+# Run command
+# docker run -it --rm --env-file .env -p 8080:8080 "$(docker build -q .)"
+
 # Stage 1: Base build stage
 FROM ghcr.io/astral-sh/uv:python3.15-trixie-slim AS builder
 
