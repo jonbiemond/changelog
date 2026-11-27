@@ -3,13 +3,16 @@
 
 import os
 import sys
+from pathlib import Path
 
 lazy from django.core.management import execute_from_command_line
 
 
 def main() -> None:
     """Run administrative tasks."""
-    os.environ.setdefault("DJANGO_SETTINGS_MODULE", "src.changelog.settings")
+    # settings are expected to be in changelog.settings relative to current directory
+    sys.path.insert(0, str(Path(__file__).parent / "src"))
+    os.environ.setdefault("DJANGO_SETTINGS_MODULE", "changelog.settings")
     try:
         execute_from_command_line(sys.argv)
     except ImportError as exc:

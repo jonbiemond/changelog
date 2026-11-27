@@ -29,6 +29,7 @@ COPY --from=builder --chown=appuser:appuser /app/.venv /app/.venv
 
 # Copy Django project
 COPY --chown=appuser:appuser src/ ./
+COPY --chown=appuser:appuser manage.py ./
  
 # Set environment variables to optimize Python
 ENV PATH="/app/.venv/bin:$PATH" \
