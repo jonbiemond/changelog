@@ -28,11 +28,9 @@ WORKDIR /app
 COPY --from=builder --chown=appuser:appuser /app/.venv /app/.venv
 
 # Copy Django project
-COPY --chown=appuser:appuser src/ ./
-COPY --chown=appuser:appuser manage.py ./
+COPY --chown=appuser:appuser src/ manage.py compose/entrypoint.sh compose/start.sh ./
 
-COPY --chown=appuser:appuser compose/entrypoint.sh ./
-RUN chmod +x /app/entrypoint.sh
+RUN chmod +x /app/entrypoint.sh /app/start.sh
  
 # Set environment variables to optimize Python
 ENV PATH="/app/.venv/bin:$PATH" \
@@ -46,4 +44,4 @@ USER appuser
 EXPOSE 8080
  
 ENTRYPOINT ["/app/entrypoint.sh"]
-CMD ["gunicorn", "--bind", "0.0.0.0:8080", "--workers", "3", "changelog.wsgi:application"]
+CMD ["/app/start.sh"]
