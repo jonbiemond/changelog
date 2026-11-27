@@ -43,4 +43,4 @@ USER appuser
 EXPOSE 8080
  
 # Start the application using Gunicorn
-CMD ["python", "-m", "gunicorn", "--bind", "0.0.0.0:8080", "--workers", "3", "changelog.wsgi:application"]
+CMD ["gunicorn", "--bind", "0.0.0.0:8080", "--workers", "3", "changelog.wsgi:application"]
