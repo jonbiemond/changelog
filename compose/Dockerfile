@@ -41,7 +41,7 @@ ENV PATH="/app/.venv/bin:$PATH" \
 # Switch to non-root user
 USER appuser
 
-EXPOSE 8080
+EXPOSE 5000
 
 ENTRYPOINT ["/app/entrypoint.sh"]
 CMD ["/app/start.sh"]
