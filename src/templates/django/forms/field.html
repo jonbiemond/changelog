@@ -1,6 +1,6 @@
-<div class="flex flex-col gap-1">
+<div>
   {% if field.widget_type == "checkbox" %}
-    <div class="flex items-center gap-2">
+    <div>
       {{ field }}
       <label for="{{ field.id_for_label }}">{{ field.label }}</label>
     </div>
@@ -12,10 +12,10 @@
     {{ field }}
   {% endif %}
   {% if field.help_text %}
-    <p id="{{ field.auto_id }}_helptext" class="text-sm">{{ field.help_text|safe }}</p>
+    <p id="{{ field.auto_id }}_helptext">{{ field.help_text|safe }}</p>
   {% endif %}
   {% if field.errors %}
-    <ul id="{{ field.auto_id }}_error" class="text-sm text-red-700">
+    <ul id="{{ field.auto_id }}_error">
       {% for error in field.errors %}
         <li>{{ error }}</li>
       {% endfor %}
