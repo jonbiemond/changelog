@@ -17,10 +17,15 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 
 # Stage 2: Production stage
 FROM python:3.15-slim
- 
-RUN useradd -m -r appuser && \
-   mkdir -p /app/database && \
-   chown -R appuser:appuser /app
+
+
+ARG UID=1000
+ARG GID=1000
+
+RUN groupadd -g "${GID}" appuser && \
+    useradd -m -u "${UID}" -g "${GID}"  appuser&& \
+    mkdir -p /app/database && \
+    chown -R appuser:appuser /app
 
 WORKDIR /app
 

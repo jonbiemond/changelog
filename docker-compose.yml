@@ -8,8 +8,13 @@ services:
       - "127.0.0.1:5000:5000"
     env_file:
       - .env
+    environment:
+      - STATIC_ROOT=/app/static_root
     volumes:
       - sqlite_data:/app/database
+      - type: bind
+        source: ./static
+        target: /app/static_root
 
 volumes:
   sqlite_data:
