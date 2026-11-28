@@ -8,14 +8,24 @@ The app is containerized with Docker.
 docker compose up --build -d
 ```
 
-### First time
-Before the first run create a directory for static files that appuser may write to.
-```bash
-mkdir ./static
-```
+The site is served on 127.0.0.1:5001 and static files on 127.0.0.1:5002.
+Example NGINX config.
+```conf
+server {
+    listen 80;
+    server_name your.domain.com;
 
-#### macOS
-```bash
-mkdir ./static
-sudo chmod -R 777 ./static
+    location = /favicon.ico { access_log off; log_not_found off; }
+
+    location /static/ {
+        proxy_pass http://127.0.0.1:5002;
+        proxy_set_header Host $host;
+    }
+
+    location / {
+        include proxy_params;
+        proxy_pass http://127.0.0.1:5001;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}
 ```

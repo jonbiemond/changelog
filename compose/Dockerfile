@@ -24,7 +24,7 @@ ARG GID=1000
 
 RUN groupadd -g "${GID}" appuser && \
     useradd -m -u "${UID}" -g "${GID}"  appuser&& \
-    mkdir -p /app/database && \
+    mkdir -p /app/database /app/static_root && \
     chown -R appuser:appuser /app
 
 WORKDIR /app
@@ -44,7 +44,10 @@ ENV PATH="/app/.venv/bin:$PATH" \
     PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1
 
-EXPOSE 5001
+# switch to non-root user
+USER appuser
+
+EXPOSE 8000
 
 ENTRYPOINT ["/app/entrypoint.sh"]
 CMD ["/app/start.sh"]
