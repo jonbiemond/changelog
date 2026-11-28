@@ -88,6 +88,29 @@ DATABASES = {
 }
 
 
+# Logging
+# Log to stderr to be handled by gunicorn
+# docker compose logs app
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "root": {"level": "DEBUG", "handlers": ["console"]},
+    "handlers": {
+        "console": {
+            "level": "DEBUG",
+            "formatter": "verbose",
+            "class": "logging.StreamHandler",
+        },
+    },
+    "formatters": {
+        "verbose": {
+            "format": "{asctime} {levelname}: {name} {message}",
+            "style": "{",
+        },
+    },
+}
+
+
 # Internationalization
 # https://docs.djangoproject.com/en/6.1/topics/i18n/
 
