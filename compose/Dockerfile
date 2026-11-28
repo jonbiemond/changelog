@@ -40,11 +40,9 @@ RUN chmod +x /app/entrypoint.sh /app/start.sh
 # Add dependencies to PATH and Django project to PYTHONPATH
 ENV PATH="/app/.venv/bin:$PATH" \
     PYTHONPATH="/app" \
+    HOME="/home/appuser" \
     PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1
-
-# Switch to non-root user
-USER appuser
 
 EXPOSE 5001
 
