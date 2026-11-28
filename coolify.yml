@@ -1,0 +1,16 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: ./compose/Dockerfile
+    restart: unless-stopped
+    environment:
+      - SERVICE_URL_APP_8000
+      - APP_URL=https://${SERVICE_FQDN_APP}
+      - SECRET_KEY=${SERVICE_PASSWORD_64_SECRETKEY}
+      - STATIC_ROOT=/app/static_root
+    volumes:
+      - sqlite_data:/app/database
+
+volumes:
+  sqlite_data:
