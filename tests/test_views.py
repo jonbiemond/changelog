@@ -29,11 +29,10 @@ def test_get_response(client):
 
 @pytest.mark.django_db
 def test_create_new_post(client):
-    """The response redirects and creates a new Post instance."""
+    """The response is okay and creates a new Post instance."""
     data = {"message": "A new post."}
-    response = client.post(reverse("index"), data=data)
-    assert response.status_code == HTTPStatus.FOUND
-    assert response.url == reverse("index")
+    response = client.post(reverse("index"), data=data, headers={"Hx-Request": "true"})
+    assert response.status_code == HTTPStatus.OK
     assert Post.objects.count() == 1
 
 
@@ -41,23 +40,24 @@ def test_create_new_post(client):
 def test_post_invalid_data(client):
     """The response is okay and no Post is created."""
     data = {"message": ""}
-    response = client.post(reverse("index"), data=data)
+    response = client.post(reverse("index"), data=data, headers={"Hx-Request": "true"})
     assert response.status_code == HTTPStatus.OK
     assert Post.objects.count() == 0
 
 
 @pytest.mark.django_db
 def test_delete_post(client):
-    """The response redirects and deletes the Post instance."""
+    """The response is okay and deletes the Post instance."""
     post = PostFactory.create()
-    response = client.post(reverse("post-delete", kwargs={"pk": post.pk}))
-    assert response.status_code == HTTPStatus.FOUND
-    assert response.url == reverse("index")
+    response = client.delete(
+        reverse("post-delete", kwargs={"pk": post.pk}), headers={"Hx-Request": "true"}
+    )
+    assert response.status_code == HTTPStatus.OK
     assert not Post.objects.filter(pk=post.pk)
 
 
 @pytest.mark.django_db
-def test_delete_post_only_accepts_post_requests(client):
+def test_delete_post_only_accepts_delete_requests(client):
     """The response is not allowed."""
     response = client.get(reverse("post-delete", kwargs={"pk": 1}))
     assert response.status_code == HTTPStatus.METHOD_NOT_ALLOWED
@@ -65,7 +65,8 @@ def test_delete_post_only_accepts_post_requests(client):
 
 @pytest.mark.django_db
 def test_delete_non_existant_post(client):
-    """The response redirects."""
-    response = client.post(reverse("post-delete", kwargs={"pk": 0}))
-    assert response.status_code == HTTPStatus.FOUND
-    assert response.url == reverse("index")
+    """The response is okay."""
+    response = client.delete(
+        reverse("post-delete", kwargs={"pk": 0}), headers={"Hx-Request": "true"}
+    )
+    assert response.status_code == HTTPStatus.OK

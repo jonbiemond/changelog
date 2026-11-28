@@ -7,31 +7,51 @@
     things. View the <a href="https://codeberg.org/jonbiemond/changelog"> source code on Codeberg</a>.
   </p>
 
-  <form method="post">
-    {% csrf_token %}
-    {{ form }}
-    <input type="submit" value="Submit" class="button">
+  <form
+    hx-post="/"
+    hx-trigger="submit, keydown[metaKey&&key=='Enter'], keydown[ctrlKey&&key=='Enter']"
+    hx-target="#posts"
+    hx-swap="afterbegin"
+  >
+    {% partialdef form %}
+      <div id="post-fields" hx-swap-oob="true">
+        {% csrf_token %}
+        {{ form }}
+        <input type="submit" value="Submit" class="button">
+      </div>
+    {% endpartialdef form %}
+    {% partial form %}
   </form>
   <hr>
 
-  {% for post in posts %}
-    <div class="post">
-      <p class="post-body">
-        {{ post.message }}
-      </p>
-      <div>
-        <ul class="post-footer-items">
-          <li>
-            <i>{{ post.created_at }}</i>
-          </li>
-          <li>
-            <form action="{% url "post-delete" post.pk %}" method="post">
-              {% csrf_token %}
-              <input type="submit" value="Delete" class="submit-link">
-            </form>
-          </li>
-        </ul>
-      </div>
-    </div>
-  {% endfor %}
+  <div id="posts">
+    {% for post in posts %}
+      {% partialdef post %}
+        <div class="post">
+          <p class="post-body">
+            {{ post.message }}
+          </p>
+          <div>
+            <ul class="post-footer-items">
+              <li>
+                <i>{{ post.created_at }}</i>
+              </li>
+              <li>
+                <button
+                  hx-delete="{% url "post-delete" post.pk %}"
+                  hx-target="closest .post"
+                  hx-swap="outerHTML"
+                  hx-headers='{"x-csrftoken": "{{ csrf_token }}"}'
+                  class="submit-link"
+                >
+                  Delete
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
+      {% endpartialdef post %}
+      {% partial post %}
+    {% endfor %}
+  </div>
 {% endblock content %}
