@@ -18,6 +18,9 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 # Stage 2: Production stage
 FROM python:3.15-slim
 
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends curl \
+    && rm -rf /var/lib/apt/lists/*
 
 ARG UID=1000
 ARG GID=1000
@@ -48,6 +51,13 @@ ENV PATH="/app/.venv/bin:$PATH" \
 USER appuser
 
 EXPOSE 8000
+
+HEALTHCHECK \
+    --interval=5s \
+    --timeout=5s \
+    --retries=10 \
+    --start-period=30s \
+    CMD curl -fsS -o /dev/null http://127.0.0.1:8000/ || exit 1
 
 ENTRYPOINT ["/app/entrypoint.sh"]
 CMD ["/app/start.sh"]
