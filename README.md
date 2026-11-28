@@ -5,11 +5,16 @@ This project is a sandbox to test new ideas in a real, but low-stakes environmen
 ## Deployment
 The app is containerized with Docker.
 ```bash
-docker compose up
+docker compose up --build -d
 ```
 
-### macOS
-To run the container on macOS it must have write access to `./static`.
+### First time
+Before the first run create a directory for static files that appuser may write to.
+```bash
+mkdir ./static
+```
+
+#### macOS
 ```bash
 mkdir ./static
 sudo chmod -R 777 ./static
