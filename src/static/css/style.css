@@ -190,17 +190,6 @@ input {
     font-size: 1.2rem;
 }
 
-.submit-link {
-    font-size: 1rem;
-    border-style: none;
-    color: var(--tertiary);
-    background-color: var(--post-background);
-}
-
-.submit-link:hover {
-  text-decoration: underline;
-}
-
 .button {
     width: 100%;
     height: 2rem;
@@ -213,6 +202,19 @@ input {
 .button:hover {
     background-color: var(--button-hover);
 }
+
+.delete-button {
+    font-size: 1rem;
+    border-style: none;
+    color: var(--tertiary);
+    background-color: var(--post-background);
+}
+
+.delete-button:hover {
+  color: color-mix(in srgb, var(--tertiary) 85%, black);
+  cursor: pointer;
+}
+
 
 textarea {
     width: 100%;
