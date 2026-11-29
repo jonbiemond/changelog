@@ -27,7 +27,7 @@ ARG GID=1000
 
 RUN groupadd -g "${GID}" appuser && \
     useradd -m -u "${UID}" -g "${GID}"  appuser&& \
-    mkdir -p /app/database /app/static_root && \
+    mkdir -p /app/static_root && \
     chown -R appuser:appuser /app
 
 WORKDIR /app
