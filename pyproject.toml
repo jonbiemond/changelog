@@ -1,6 +1,6 @@
 [project]
 name = "changelog"
-version = "0.1.0"
+version = "0.2.0"
 description = "Simple Django project for messing around in"
 readme = "README.md"
 requires-python = ">=3.15"
