@@ -25,10 +25,14 @@ server {
 ```
 
 ### Coolify
-Easily deploy with Coolify.
-1. Create a new project.
-2. Create a new resource.
-3. Choose **Public Repository**.
-4. Paste in the link of the remote repo.
-5. Change **Docker Compose Location** to `coolify.yml`.
-6. Continue and deploy.
+Easily deploy with Coolify. First deploy a SQLite database.
+1. Select "New Resource" and choose SQLite.
+2. Configure with "app.sqlite" in database files.
+3. Start the service.
+4. Copy the volume name from "Persistent Storage".
+
+Configure the app resource.
+1. Select "New Resource" and choose Docker Compose.
+2. Paste in `coolify.yml`.
+3. Replace "volume-name" with the volume copied from the SQLite service.
+4. Create Service and Deploy.

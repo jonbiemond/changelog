@@ -1,12 +1,20 @@
+# Deploy service with Coolify
+# First deploy a SQLite database.
+# 1. Select "New Resource" and choose SQLite.
+# 2. Configure with "app.sqlite" in database files.
+# 3. Start the service.
+# 4. Copy the volume name from "Persistent Storage".
+#
+# Configure the app resource.
+# 1. Select "New Resource" and choose Docker Compose.
+# 2. Paste in this file.
+# 3. Replace "volume-name" with the volume copied from the SQLite service.
+# 4. Create Service and Deploy.
+
 services:
   app:
-    build:
-      context: .
-      dockerfile: ./compose/Dockerfile
+    image: ghcr.io/jonbiemond/changelog:latest
     restart: unless-stopped
-    depends_on:
-      database:
-        condition: service_healthy
     environment:
       - SERVICE_URL_APP_8000
       - APP_URL=https://${SERVICE_FQDN_APP}
@@ -14,14 +22,8 @@ services:
       - STATIC_ROOT=/app/static_root
       - DATABASE_PATH=/var/lib/sqlite/app.sqlite
     volumes:
-      - sqlite-data:/var/lib/sqlite
-
-  database:
-    image: peakimages/sqlite:3.54.1-v0.2.0
-    environment:
-      SQLITE_DATABASES: app.sqlite
-    volumes:
-      - sqlite-data:/var/lib/sqlite
+      - 'volume-name:/var/lib/sqlite'
 
 volumes:
-  sqlite-data:
+  volume-name:
+    external: true
