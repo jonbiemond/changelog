@@ -7,9 +7,9 @@
 #
 # Configure the app resource.
 # 1. Select "New Resource" and choose Docker Compose.
-# 2. Paste in this file.
-# 3. Replace "volume-name" with the volume copied from the SQLite service.
-# 4. Create Service and Deploy.
+# 2. Paste in this file and Create Service.
+# 3. Set the SQLITE_VOLUME environment variable.
+# 4. Deploy.
 
 services:
   app:
@@ -22,8 +22,9 @@ services:
       - STATIC_ROOT=/app/static_root
       - DATABASE_PATH=/var/lib/sqlite/app.sqlite
     volumes:
-      - 'volume-name:/var/lib/sqlite'
+      - sqlite-data:/var/lib/sqlite
 
 volumes:
-  volume-name:
+  sqlite-data:
+    name: ${SQLITE_VOLUME}
     external: true

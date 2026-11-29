@@ -33,6 +33,6 @@ Easily deploy with Coolify. First deploy a SQLite database.
 
 Configure the app resource.
 1. Select "New Resource" and choose Docker Compose.
-2. Paste in `coolify.yml`.
-3. Replace "volume-name" with the volume copied from the SQLite service.
-4. Create Service and Deploy.
+2. Paste in `coolify.yml` and Create Service.
+3. Set the SQLITE_VOLUME environment variable.
+4. Deploy.
