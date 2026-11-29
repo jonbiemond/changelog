@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load humanize %}
 
 {% block content %}
   <h1>Changelog</h1>
@@ -33,8 +34,13 @@
           </p>
           <div>
             <ul class="post-footer-items">
-              <li>
-                <i>{{ post.created_at }}</i>
+              <li class="timestamp-toggle toggle" title="Click to switch format">
+                <div class="post-timestamp" hidden>
+                  <span class="grayed-out">{{ post.created_at }}</span>
+                </div>
+                <div class="post-timestamp-natural">
+                  <span class="grayed-out">{{ post.created_at|naturaltime }}</span>
+                </div>
               </li>
               <li>
                 <button
@@ -54,4 +60,16 @@
       {% partial post %}
     {% endfor %}
   </div>
+  <script>
+    document.addEventListener("click", (event) => {
+      const toggleItem = event.target.closest(".timestamp-toggle");
+      if (!toggleItem) return;
+
+      const exact = toggleItem.querySelector(".post-timestamp");
+      const natural = toggleItem.querySelector(".post-timestamp-natural");
+
+      exact.hidden = !exact.hidden;
+      natural.hidden = !natural.hidden;
+    });
+  </script>
 {% endblock content %}

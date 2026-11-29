@@ -181,6 +181,10 @@ hr {
     white-space: nowrap;
 }
 
+.toggle {
+  cursor: pointer;
+}
+
 input {
     fontfamily: var(--base-font);
     font-size: 1.2rem;
