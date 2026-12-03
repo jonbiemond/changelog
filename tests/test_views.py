@@ -104,3 +104,34 @@ def test_delete_post_ratelimit_response(monkeypatch, client):
         b"Request limit reached, please wait a minute before trying again."
         in response.content
     )
+
+
+@pytest.mark.django_db
+def test_delete_post_triggers_an_email(
+    client, mailoutbox, django_capture_on_commit_callbacks
+):
+    """The response is okay, and an email is sent when the transaction commits."""
+    post = PostFactory.create()
+    with django_capture_on_commit_callbacks(execute=True):
+        response = client.delete(
+            reverse("post-delete", kwargs={"pk": post.pk}),
+            headers={"Hx-Request": "true"},
+        )
+    assert response.status_code == HTTPStatus.OK
+    assert len(mailoutbox) == 1
+    email = mailoutbox[0]
+    assert email.subject == "Post Deleted - Changelog"
+    assert email.body_contains(post.message)
+
+
+@pytest.mark.django_db
+def test_delete_non_existant_post_does_not_trigger_an_email(
+    client, mailoutbox, django_capture_on_commit_callbacks
+):
+    """The response is okay, and an email is not sent."""
+    with django_capture_on_commit_callbacks(execute=True):
+        response = client.delete(
+            reverse("post-delete", kwargs={"pk": 0}), headers={"Hx-Request": "true"}
+        )
+    assert response.status_code == HTTPStatus.OK
+    assert len(mailoutbox) == 0

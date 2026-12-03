@@ -2,6 +2,8 @@
 
 from http import HTTPStatus
 
+from django.db import transaction
+from django.db.models import ObjectDoesNotExist
 from django.http import HttpResponse, HttpResponseBadRequest
 from django.shortcuts import render
 from django.template.loader import render_to_string
@@ -10,6 +12,7 @@ from django.views import View
 from django_ratelimit.core import is_ratelimited
 lazy from django.core.handlers.wsgi import WSGIRequest
 
+from changelog.core import mail
 from changelog.core.forms import PostForm
 from changelog.core.models import Post
 
@@ -60,14 +63,25 @@ class PostDelete(View):
     """Delete a Post instance without confirmation."""
 
     def delete(self, request: WSGIRequest, pk: int) -> HttpResponse:
-        """Handle DELETE request."""
+        """Handle DELETE request and send an email on commit."""
         if exceeds_ratelimit(request):
             return TemplateResponse(
                 request,
                 "index.html#ratelimit-warning",
                 status=HTTPStatus.TOO_MANY_REQUESTS,
             )
-        Post.objects.filter(pk=pk).delete()
+
+        try:
+            post = Post.objects.get(pk=pk)
+
+            @transaction.on_commit
+            def notify_admin() -> None:
+                mail.post_modified_message(verb="delete", post=post).send()
+
+            post.delete()
+        except ObjectDoesNotExist:
+            pass
+
         return HttpResponse()
 
 
