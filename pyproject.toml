@@ -46,6 +46,8 @@ lint.ignore = [
     "D106", # Missing docstring in public nested class. 
     "D203", # Incorrect blank line before class. Incompatible with D211.
     "D212", # Multi line summary, second line. Incompatible with D213.
+    "FBT001", # Boolean-typed positional argument in function definition
+    "FBT002", # Boolean default positional argument in function definition
 ]
 
 [tool.ruff.lint.per-file-ignores]
