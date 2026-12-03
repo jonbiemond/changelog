@@ -92,6 +92,14 @@ DATABASES = {
     },
 }
 
+# Cache
+CACHES = {
+    "default": {
+        "BACKEND": "django.core.cache.backends.db.DatabaseCache",
+        "LOCATION": "django_cache",
+    }
+}
+
 
 # Logging
 # Log to stderr to be handled by gunicorn
