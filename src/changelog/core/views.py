@@ -1,5 +1,7 @@
 """Handle HTTP requests and return responses for various endpoints."""
 
+from http import HTTPStatus
+
 from django.http import HttpResponse, HttpResponseBadRequest
 from django.shortcuts import render
 from django.template.loader import render_to_string
@@ -31,7 +33,11 @@ class Index(View):
             return HttpResponseBadRequest("Must be an HTMX request.")
 
         if exceeds_ratelimit(request):
-            return TemplateResponse(request, "index.html#ratelimit-warning")
+            return TemplateResponse(
+                request,
+                "index.html#ratelimit-warning",
+                status=HTTPStatus.TOO_MANY_REQUESTS,
+            )
 
         form = PostForm(data=request.POST)
 
@@ -56,7 +62,11 @@ class PostDelete(View):
     def delete(self, request: WSGIRequest, pk: int) -> HttpResponse:
         """Handle DELETE request."""
         if exceeds_ratelimit(request):
-            return TemplateResponse(request, "index.html#ratelimit-warning")
+            return TemplateResponse(
+                request,
+                "index.html#ratelimit-warning",
+                status=HTTPStatus.TOO_MANY_REQUESTS,
+            )
         Post.objects.filter(pk=pk).delete()
         return HttpResponse()
 
