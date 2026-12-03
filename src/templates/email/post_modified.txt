@@ -1,0 +1,9 @@
+Hello,
+
+A post has been {{ verb }}d on {{ app_url }}.
+Post:
+{{ post.message }}
+{{ post.created_at }}
+
+Salutations,
+Changelog
