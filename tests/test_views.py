@@ -2,6 +2,7 @@
 
 import datetime as dt
 from http import HTTPStatus
+from unittest.mock import Mock
 from zoneinfo import ZoneInfo
 
 import pytest
@@ -70,3 +71,36 @@ def test_delete_non_existant_post(client):
         reverse("post-delete", kwargs={"pk": 0}), headers={"Hx-Request": "true"}
     )
     assert response.status_code == HTTPStatus.OK
+
+
+@pytest.mark.django_db
+def test_create_post_ratelimit_response(monkeypatch, client):
+    """The response is okay, no post is created and the user is informed."""
+    monkeypatch.setattr(
+        "changelog.core.views.exceeds_ratelimit", Mock(return_value=True)
+    )
+    data = {"message": "ratelimited"}
+    response = client.post(reverse("index"), data=data, headers={"Hx-Request": "true"})
+    assert response.status_code == HTTPStatus.OK
+    assert Post.objects.filter(message="ratelimited").count() == 0
+    assertContains(
+        response, "Request limit reached, please wait a minute before trying again."
+    )
+
+
+@pytest.mark.django_db
+def test_delete_post_ratelimit_response(monkeypatch, client):
+    """The response is not okay?, no post is deleted and the user is informed."""
+    monkeypatch.setattr(
+        "changelog.core.views.exceeds_ratelimit", Mock(return_value=True)
+    )
+    post = PostFactory.create()
+    response = client.delete(
+        reverse("post-delete", kwargs={"pk": post.pk}), headers={"Hx-Request": "true"}
+    )
+    assert response.status_code == HTTPStatus.OK
+    assert Post.objects.get(pk=post.pk) is not None
+    assert (
+        b"Request limit reached, please wait a minute before trying again."
+        in response.content
+    )

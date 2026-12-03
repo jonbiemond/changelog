@@ -23,6 +23,21 @@
     {% endpartialdef form %}
     {% partial form %}
   </form>
+  <div id="popover" class="dialog" popover="auto"></div>
+  {% partialdef ratelimit-warning %}
+    <div
+      id="popover"
+      class="dialog"
+      popover="auto"
+      hx-swap-oob="true"
+    >
+      <p class="no-top">Request limit reached, please wait a minute before trying again.</p>
+      <button class="button" popovertarget="popover" popovertargetaction="hide">Close</button>
+      <script>
+        document.currentScript.parentElement.showPopover()
+      </script>
+    </div>
+  {% endpartialdef ratelimit-warning %}
   <hr>
 
   <div id="posts">

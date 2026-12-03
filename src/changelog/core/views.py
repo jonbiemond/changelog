@@ -3,11 +3,16 @@
 from django.http import HttpResponse, HttpResponseBadRequest
 from django.shortcuts import render
 from django.template.loader import render_to_string
+from django.template.response import TemplateResponse
 from django.views import View
+from django_ratelimit.core import is_ratelimited
 lazy from django.core.handlers.wsgi import WSGIRequest
 
 from changelog.core.forms import PostForm
 from changelog.core.models import Post
+
+# limit all requests that modify data
+RATE_LIMIT = "1/m"
 
 
 class Index(View):
@@ -24,6 +29,9 @@ class Index(View):
         """Create a new Post instance from POST request content."""
         if request.headers.get("HX-Request") != "true":
             return HttpResponseBadRequest("Must be an HTMX request.")
+
+        if exceeds_ratelimit(request):
+            return TemplateResponse(request, "index.html#ratelimit-warning")
 
         form = PostForm(data=request.POST)
 
@@ -47,6 +55,18 @@ class PostDelete(View):
 
     def delete(self, request: WSGIRequest, pk: int) -> HttpResponse:
         """Handle DELETE request."""
-        _ = request
+        if exceeds_ratelimit(request):
+            return TemplateResponse(request, "index.html#ratelimit-warning")
         Post.objects.filter(pk=pk).delete()
         return HttpResponse()
+
+
+def exceeds_ratelimit(request: WSGIRequest) -> bool:
+    """Count request in rate limit and check if it is ratelimited."""
+    return is_ratelimited(
+        request,
+        group="all",
+        key="header:request_method",
+        rate=RATE_LIMIT,
+        increment=True,
+    )

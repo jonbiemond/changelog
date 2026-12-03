@@ -232,3 +232,19 @@ textarea {
 textarea:focus-visible {
     outline: none;
 }
+
+.dialog {
+  border: none;
+  border-radius: 2px;
+  padding: 0.5rem;
+  max-width: 250px;
+  background: var(--input-background);
+
+  &::backdrop {
+    background-color: #0009;
+  }
+}
+
+.dialog p {
+  margin-block-start: 0.5em;
+}
