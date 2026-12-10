@@ -63,3 +63,6 @@ lint.ignore = [
 [tool.djangofmt]
 line-length = 120
 indent-width = 2
+
+[tool.uv.sources]
+django = { git = "https://github.com/django/django" }
