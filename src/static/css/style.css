@@ -1,16 +1,16 @@
 :root {
   --color-light-primary: #111;
-  --color-light-secondary: #333;
-  --color-light-background: #fff;
+  --color-light-secondary: #545454;
+  --color-light-background: rgb(235 235 235);
   --color-light-tertiary: #4966c9;
-  --color-light-input-background: rgb(233 233 233);
-  --color-light-post-background: rgb(215 215 215);
-  --color-light-button-hover: rgb(180, 180, 180);
+  --color-light-input-background: rgb(210 210 210);
+  --color-light-post-background: rgb(190 190 190);
+  --color-light-button-hover: rgb(160, 160, 160);
   --color-light-filtering: 0%;
 
   --color-dark-primary: rgb(255, 255, 255);
   --color-dark-secondary: rgb(175, 175, 175);
-  --color-dark-background: #171717;
+  --color-dark-background: #363441;
   --color-dark-tertiary: #7e9cff;
   --color-dark-input-background: rgb(233 233 233);
   --color-dark-post-background: rgb(80 80 80);
