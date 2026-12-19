@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <title>{{ subject }}</title>
+    <style>
+      /* inline CSS tool: https://templates.mailchimp.com/resources/inline-css/ */
+      body {
+        background-color: rgb(235 235 235);
+        line-height: 1.6;
+        font-family: system-ui, helvetica, ubuntu, roboto, 'segoe ui', sans-serif;
+      }
+
+      body a {
+        color: #4966c9;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        font-weight: 500;
+        font-family: Avenir, Montserrat, Corbel, 'URW Gothic', source-sans-pro, sans-serif;
+      }
+
+      .post-container {
+        max-width: 620px;
+        margin-bottom: 20px;
+        padding: 10px;
+        background-color: rgb(190, 190, 190);
+      }
+
+      .post-body {
+        margin-block-start: 0;
+      }
+
+      .post-body a {
+        color: #4966c9;
+        text-decoration: none;
+      }
+
+      .post-body a:hover {
+        text-decoration: underline;
+      }
+
+      .grayed-out {
+        color: #545454;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="content">
+      <p>Hello,</p>
+
+      <p>A post has been {{ verb }}d on <a href="{{ app_url }}">{{ app_url }}</a>.</p>
+
+      <h2>Post</h2>
+      <div class="post-container">
+        <p class="post-body">{{ post.message }}</p>
+        <span class="grayed-out"><i>{{ post.created_at }}</i></span>
+      </div>
+
+      <p>Salutations,</p>
+      <p>Changelog</p>
+    </div>
+  </body>
+</html>

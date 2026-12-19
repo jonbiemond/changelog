@@ -1,11 +1,29 @@
-<p>Hello,</p><br>
+<!-- Inlined CSS version of ./post_modified_style.html -->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <title>{{ subject }}</title>
+  </head>
+  <body style="background-color: rgb(235 235 235);font-family: system-ui, helvetica, ubuntu, roboto, &quot;segoe ui&quot;, sans-serif;line-height: 1.6;">
+    <div class="content">
+      <p>Hello,</p>
 
-<p>A post has been {{ verb }}d on <a href="{{ app_url }}">{{ app_url }}</a>.</p><br>
-<p>Post:</p><br>
-<div style="">
-  <p style="">{{ post.message }}</p>
-  <span style="">{{ post.created_at }}</span>
-</div>
+      <p>A post has been {{ verb }}d on <a href="{{ app_url }}" style="color: #4966c9">{{ app_url }}</a>.</p>
 
-<p>Salutations,</p><br>
-<p>Changelog</p><br>
+      <h2 style="font-weight: 500; font-family: Avenir, Montserrat, Corbel, 'URW Gothic', source-sans-pro, sans-serif">
+        Post
+      </h2>
+      <div
+        class="post-container"
+        style="background-color: rgb(190, 190, 190); padding: 10px; margin-bottom: 20px; max-width: 620px"
+      >
+        <p class="post-body" style="margin-block-start: 0">{{ post.message }}</p>
+        <span class="grayed-out" style="color: #545454"><i>{{ post.created_at }}</i></span>
+      </div>
+
+      <p>Salutations,</p>
+      <p>Changelog</p>
+    </div>
+  </body>
+</html>
