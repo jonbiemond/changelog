@@ -149,10 +149,24 @@ STATICFILES_DIRS = [
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
 
+EMAIL_ENABLED = os.getenv("EMAIL_ENABLED", "False") == "True"
 EMAIL_SENDER_ADDRESS = os.getenv("EMAIL_SENDER_ADDRESS", "webmaster@localhost")
 EMAIL_RECIPIENT_ADDRESS = os.getenv("EMAIL_RECIPIENT_ADDRESS", "admin@example.com")
+
 MAILERS = {
     "default": {
         "BACKEND": "django.core.mail.backends.console.EmailBackend",
     },
 }
+if EMAIL_ENABLED:
+    MAILERS["default"] = {
+        "BACKEND": "django.core.mail.backends.smtp.EmailBackend",
+        "OPTIONS": {
+            "host": os.environ["EMAIL_HOST"],
+            "port": os.environ["EMAIL_PORT"],
+            "use_tls": os.getenv("EMAIL_USE_TLS") == "True",
+            "use_ssl": os.getenv("EMAIL_USE_SSL") == "True",
+            "username": os.environ["EMAIL_HOST_USER"],
+            "password": os.environ["EMAIL_HOST_PASSWORD"],
+        },
+    }

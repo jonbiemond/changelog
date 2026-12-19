@@ -21,6 +21,15 @@ services:
       - SECRET_KEY=${SERVICE_PASSWORD_64_SECRETKEY}
       - STATIC_ROOT=/app/static_root
       - DATABASE_PATH=/var/lib/sqlite/app.sqlite
+      - EMAIL_ENABLED=${EMAIL_ENABLED:-False}
+      # The following variables are required if EMAIL_ENABLED is True
+      - EMAIL_SENDER_ADDRESS=${EMAIL_SENDER_ADDRESS}
+      - EMAIL_RECIPIENT_ADDRESS=${EMAIL_RECIPIENT_ADDRESS}
+      - EMAIL_HOST=${EMAIL_HOST}
+      - EMAIL_PORT=${EMAIL_PORT}
+      - EMAIL_USE_SSL=${EMAIL_USE_SSL}
+      - EMAIL_HOST_USER=${EMAIL_HOST_USER}
+      - EMAIL_HOST_PASSWORD=${EMAIL_HOST_PASSWORD}
     volumes:
       - sqlite-data:/var/lib/sqlite
 
