@@ -1,9 +1,11 @@
 """Django Forms for the core app."""
 
+from functools import partial
+
 from django import forms
 from django.db import transaction
 
-from changelog.core import mail
+from changelog.core import tasks
 from changelog.core.models import Post
 
 
@@ -24,9 +26,12 @@ class PostForm(forms.ModelForm):
         instance = super().save(commit=commit)
 
         if is_insert:
-
-            @transaction.on_commit
-            def notify_admin() -> None:
-                mail.post_modified_message(verb="create", post=instance).send()
+            transaction.on_commit(
+                partial(
+                    tasks.send_post_modified_email.enqueue,
+                    verb="create",
+                    post_id=instance.pk,
+                )
+            )
 
         return instance
