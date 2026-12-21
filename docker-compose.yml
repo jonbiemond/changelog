@@ -13,7 +13,7 @@ services:
       - .env
     environment:
       - STATIC_ROOT=/app/static_root
-      - DATABASE_PATH=/var/lib/sqlite/app.sqlite
+      - DATABASE_PATH=/var/lib/sqlite/db.sqlite
     volumes:
       - sqlite-data:/var/lib/sqlite
 
