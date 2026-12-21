@@ -1,3 +1,4 @@
 """Django project configuration."""
 
-__version__ = "0.5.1"
+# managed by release command in justfile
+__version__ = "0.5.2"
