@@ -40,9 +40,13 @@ WORKDIR /app
 COPY --from=builder --chown=appuser:appuser /app/.venv /app/.venv
 
 # Copy Django project and startup scripts
-COPY --chown=appuser:appuser src/ manage.py compose/entrypoint.sh compose/start.sh ./
+COPY --chown=appuser:appuser src/ manage.py compose/entrypoint/ ./
 
-RUN chmod +x /app/entrypoint.sh /app/start.sh
+RUN chmod +x \
+    /app/entrypoint.sh \
+    /app/start.sh \
+    /app/start_gunicorn.sh \
+    /app/start_tasks_db_worker.sh
 
 # Add dependencies to PATH and Django project to PYTHONPATH
 ENV PATH="/app/.venv/bin:$PATH" \
