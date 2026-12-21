@@ -106,15 +106,22 @@ h6 {
   padding-bottom: 20px;
 }
 
-header {
-  letter-spacing: -0.009em;
+.header {
+  gap: 0.5em;
 }
 
-header h1 {
-  font-size: 1.1rem;
-  font-family: var(--fancy-font);
-  margin: 0 0 0.5em 0;
+.header-item {
+  display: inline;
 }
+
+.header h1 {
+  display: inline;
+}
+
+.header span {
+  font-size: 0.8rem;
+}
+
 
 a {
   color: var(--primary);
