@@ -42,6 +42,7 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.staticfiles",
     "django.contrib.humanize",
+    "django_tasks_db",
     "changelog.core",
 ]
 
@@ -101,6 +102,13 @@ CACHES = {
     }
 }
 
+# Tasks
+TASKS = {
+    "default": {
+        "BACKEND": "django_tasks_db.DatabaseBackend",
+        "QUEUES": ["default"],
+    },
+}
 
 # Logging
 # Log to stderr to be handled by gunicorn
