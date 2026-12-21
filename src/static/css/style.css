@@ -10,11 +10,11 @@
 
   --color-dark-primary: rgb(255, 255, 255);
   --color-dark-secondary: rgb(175, 175, 175);
-  --color-dark-background: #363441;
+  --color-dark-background: #18171f;
   --color-dark-tertiary: #7e9cff;
   --color-dark-input-background: rgb(233 233 233);
-  --color-dark-post-background: rgb(80 80 80);
-  --color-dark-button-hover: rgb(60, 60, 60);
+  --color-dark-post-background: rgb(60 60 60);
+  --color-dark-button-hover: rgb(40 40 40);
   --color-dark-filtering: 100%;
 
   --primary: var(--color-light-primary);
