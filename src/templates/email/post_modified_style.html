@@ -1,3 +1,4 @@
+{% load tz %}
 <!DOCTYPE html>
 <html lang="en">
   <head>
@@ -59,7 +60,7 @@
       <h2>Post</h2>
       <div class="post-container">
         <p class="post-body">{{ post.message }}</p>
-        <span class="grayed-out"><i>{{ post.created_at }}</i></span>
+          <span class="grayed-out"><i>{{ post.created_at|utc }} UTC</i></span>
       </div>
 
       <p>Salutations,</p>

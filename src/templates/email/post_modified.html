@@ -1,4 +1,5 @@
 <!-- Inlined CSS version of ./post_modified_style.html -->
+{% load tz %}
 <!DOCTYPE html>
 <html lang="en">
   <head>
@@ -19,7 +20,7 @@
         style="background-color: rgb(190, 190, 190); padding: 10px; margin-bottom: 20px; max-width: 620px"
       >
         <p class="post-body" style="margin-block-start: 0">{{ post.message }}</p>
-        <span class="grayed-out" style="color: #545454"><i>{{ post.created_at }}</i></span>
+          <span class="grayed-out" style="color: #545454"><i>{{ post.created_at|utc }} UTC</i></span>
       </div>
 
       <p>Salutations,</p>

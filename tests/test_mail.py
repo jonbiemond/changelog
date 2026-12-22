@@ -1,9 +1,11 @@
 """Test email message templates."""
 
 import datetime as dt
+import zoneinfo
 from zoneinfo import ZoneInfo
 
 import pytest
+from django.utils import timezone
 
 from changelog.core.mail import post_modified_message
 from tests.factories import PostFactory
@@ -44,6 +46,14 @@ def test_body_includes_post_timestamp():
     post = PostFactory.build(created_at=dt.datetime(2026, 11, 25, 8, tzinfo=utc_tz))
     mail = post_modified_message(verb="create", post=post)
     assert mail.body_contains("Nov. 25, 2026, 8 a.m.")
+
+
+def test_timestamp_in_body_is_always_in_utc():
+    """The email body includes when the post was created."""
+    post = PostFactory.build(created_at=dt.datetime(2026, 11, 25, 8, tzinfo=utc_tz))
+    timezone.activate(zoneinfo.ZoneInfo("Europe/Paris"))
+    mail = post_modified_message(verb="create", post=post)
+    assert mail.body_contains("Nov. 25, 2026, 8 a.m."), mail.body
 
 
 def test_sender_email_config(settings):
