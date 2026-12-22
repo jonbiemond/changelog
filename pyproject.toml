@@ -24,6 +24,7 @@ dev = [
     "django-stubs>=6.1.2",
     "djangofmt>=1.2.0",
     "factory-boy>=3.3.3",
+    "mutmut>=3.10.0",
     "prek>=0.5.11",
     "pytest>=9.2.0",
     "pytest-django>=4.14.0",
@@ -37,6 +38,7 @@ prod = [
 
 [tool.pytest.ini_options]
 DJANGO_SETTINGS_MODULE = "tests.settings"
+norecursedirs = ["mutants"]
 
 [tool.ruff]
 lint.select = ["ALL"]
@@ -69,3 +71,7 @@ indent-width = 2
 
 [tool.uv.sources]
 django = { git = "https://github.com/django/django" }
+
+[tool.mutmut]
+source_paths = [ "src/" ]
+pytest_add_cli_args = ["--import-mode=importlib"]
