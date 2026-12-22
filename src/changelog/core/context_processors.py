@@ -5,7 +5,6 @@ lazy from django.http import HttpRequest
 import changelog
 
 
-def version(request: HttpRequest) -> dict:
+def version(request: HttpRequest) -> dict:  # noqa: ARG001
     """App current version."""
-    _ = request
     return {"version": changelog.__version__}
