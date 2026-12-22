@@ -6,7 +6,9 @@ import zoneinfo
 from zoneinfo import ZoneInfo
 
 import pytest
+from django.core.mail import EmailAlternative
 from django.utils import timezone
+from pytest_django.asserts import assertInHTML
 
 from changelog.core.mail import post_modified_message
 from tests.factories import PostFactory
@@ -58,6 +60,27 @@ def test_timestamp_in_body_is_always_in_utc():
     timezone.activate(zoneinfo.ZoneInfo("Europe/Paris"))
     mail = post_modified_message(verb="create", post=post)
     assert mail.body_contains("Nov. 25, 2026, 8 a.m."), mail.body
+
+
+def test_html_message_exists():
+    """The email is multipart, and includes the message in HTML."""
+    post = PostFactory.build()
+    mail = post_modified_message(verb="create", post=post)
+    assert len(mail.alternatives) == 1
+    alternative = mail.alternatives[0]
+    assert isinstance(alternative, EmailAlternative)
+    assert alternative.mimetype == "text/html"
+
+
+def test_html_body_content(settings):
+    """The HTML version of the message includes the expected content."""
+    post = PostFactory.build()
+    mail = post_modified_message(verb="create", post=post)
+    html_message = mail.alternatives[0]
+    assert isinstance(html_message, EmailAlternative)
+    assert isinstance(html_message.content, str)
+    assertInHTML("<title>Post Created - Changelog</title>", html_message.content)
+    assertInHTML(settings.APP_URL, html_message.content)
 
 
 def test_sender_email_config(settings):
