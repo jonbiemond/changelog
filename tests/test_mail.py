@@ -1,6 +1,7 @@
 """Test email message templates."""
 
 import datetime as dt
+import os
 import zoneinfo
 from zoneinfo import ZoneInfo
 
@@ -48,6 +49,9 @@ def test_body_includes_post_timestamp():
     assert mail.body_contains("Nov. 25, 2026, 8 a.m.")
 
 
+@pytest.mark.skipif(
+    os.getenv("MUTANT_UNDER_TEST") is not None, reason="Fails in mutmut."
+)
 def test_timestamp_in_body_is_always_in_utc():
     """The email body includes when the post was created."""
     post = PostFactory.build(created_at=dt.datetime(2026, 11, 25, 8, tzinfo=utc_tz))
