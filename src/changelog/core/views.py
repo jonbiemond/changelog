@@ -43,8 +43,13 @@ class Index(View):
         form = PostForm(data=request.POST)
 
         if not form.is_valid():
-            html = render_to_string("index.html#form", {"form": form}, request=request)
-            return HttpResponse(html, headers={"HX-Reswap": "none"})
+            return TemplateResponse(
+                request=request,
+                template="index.html#form",
+                context={"form": form},
+                # replace the existing form without swapping in a post
+                headers={"HX-Reswap": "none"},
+            )
 
         post = form.save()
         form = PostForm()
