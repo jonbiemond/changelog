@@ -12,6 +12,8 @@ def test_post_factory():
     post = PostFactory.create()
     assert post.message != ""
     assert post.created_at is not None
+    assert str(post) == f"Post(id={post.id})"
+    assert f"{post!r}" == f"Post(id={post.id})"
 
 
 @pytest.mark.django_db
