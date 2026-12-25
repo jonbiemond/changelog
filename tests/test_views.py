@@ -26,6 +26,7 @@ def test_get_response(client):
     assertContains(response, "form")
     assertContains(response, post.message)
     assertContains(response, "Nov. 25, 2026, 8 a.m.")
+    assert response.context["form"] is not None
 
 
 @pytest.mark.django_db
@@ -35,6 +36,7 @@ def test_create_new_post(client):
     response = client.post(reverse("index"), data=data, headers={"Hx-Request": "true"})
     assert response.status_code == HTTPStatus.OK
     assert Post.objects.count() == 1
+    assertContains(response, 'id="id_message"')
 
 
 @pytest.mark.django_db
@@ -43,6 +45,18 @@ def test_post_invalid_data(client):
     data = {"message": ""}
     response = client.post(reverse("index"), data=data, headers={"Hx-Request": "true"})
     assert response.status_code == HTTPStatus.OK
+    assert Post.objects.count() == 0
+    assertContains(response, 'id="id_message"')
+    assert response.headers["HX-Reswap"] == "none"
+
+
+@pytest.mark.django_db
+def test_post_must_be_htmx_request(client):
+    """The response is bad for requests without HTMX headers."""
+    data = {"message": "Posting on main."}
+    response = client.post(reverse("index"), data=data)
+    assert response.status_code == HTTPStatus.BAD_REQUEST
+    assert response.content == b"Must be an HTMX request."
     assert Post.objects.count() == 0
 
 
@@ -100,9 +114,10 @@ def test_delete_post_ratelimit_response(monkeypatch, client):
         reverse("post-delete", kwargs={"pk": post.pk}), headers={"Hx-Request": "true"}
     )
     assert Post.objects.get(pk=post.pk) is not None
-    assert (
-        b"Request limit reached, please wait a minute before trying again."
-        in response.content
+    assertContains(
+        response,
+        "Request limit reached, please wait a minute before trying again.",
+        status_code=HTTPStatus.TOO_MANY_REQUESTS,
     )
 
 

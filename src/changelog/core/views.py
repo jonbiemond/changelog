@@ -53,11 +53,9 @@ class Index(View):
 
         post = form.save()
         form = PostForm()
-        html = "".join(
-            [
-                render_to_string("index.html#post", {"post": post}, request=request),
-                render_to_string("index.html#form", {"form": form}, request=request),
-            ]
+        html = (
+            f"{render_to_string('index.html#post', {'post': post}, request=request)}"
+            f"{render_to_string('index.html#form', {'form': form}, request=request)}"
         )
         return HttpResponse(html)
 
