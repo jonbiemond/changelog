@@ -3,7 +3,6 @@
 from http import HTTPStatus
 
 from django.http import HttpResponse, HttpResponseBadRequest
-from django.shortcuts import render
 from django.template.loader import render_to_string
 from django.template.response import TemplateResponse
 from django.views import View
@@ -26,7 +25,7 @@ class Index(View):
         posts = Post.objects.all()
         form = PostForm()
         context = {"posts": posts, "form": form}
-        return render(request, template_name="index.html", context=context)
+        return TemplateResponse(request, "index.html", context)
 
     def post(self, request: WSGIRequest) -> HttpResponse:
         """Create a new Post instance from POST request content."""
