@@ -11,7 +11,7 @@
     hx-post="/"
     hx-trigger="submit, keydown[metaKey&&key=='Enter'], keydown[ctrlKey&&key=='Enter']"
     hx-target="#posts"
-    hx-swap="afterbegin"
+    hx-swap="afterbegin transition:true"
   >
     {% partialdef form %}
       <div id="post-fields" hx-swap-oob="true">
@@ -42,7 +42,7 @@
   <div id="posts">
     {% for post in posts %}
       {% partialdef post %}
-        <div class="post">
+        <div class="post fade-transition">
           <p class="post-body">
             {{ post.message }}
           </p>
@@ -60,7 +60,7 @@
                 <button
                   hx-delete="{% url "post-delete" post.pk %}"
                   hx-target="closest .post"
-                  hx-swap="outerHTML"
+                  hx-swap="outerHTML transition:true"
                   hx-headers='{"x-csrftoken": "{{ csrf_token }}"}'
                   class="delete-button"
                 >
