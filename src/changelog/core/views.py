@@ -77,6 +77,22 @@ class PostDelete(View):
         return HttpResponse()
 
 
+class PostList(View):
+    """A list of all posts."""
+
+    def get(self, request: WSGIRequest) -> HttpResponse:
+        """Return a HTML fragment of just the list of posts."""
+        # NOTE: This duplicates the behaviour of Index.
+        # Merge into Index: conditionally changing the template returned by Index.
+        # Remove from Index: call this view on index page load to get the list of posts.
+        # Leaving duplicate for now.
+        if request.headers.get("HX-Request") != "true":
+            return HttpResponseBadRequest("Must be an HTMX request.")
+
+        posts = Post.objects.all()
+        return TemplateResponse(request, "index.html#post-list", {"posts": posts})
+
+
 def exceeds_ratelimit(request: WSGIRequest) -> bool:
     """Count request in rate limit and check if it is ratelimited."""
     return is_ratelimited(

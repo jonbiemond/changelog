@@ -8,7 +8,7 @@ from zoneinfo import ZoneInfo
 import pytest
 import time_machine
 from django.urls import reverse
-from pytest_django.asserts import assertContains
+from pytest_django.asserts import assertContains, assertNotContains, assertTemplateUsed
 
 from changelog.core.models import Post
 from tests.factories import PostFactory
@@ -150,3 +150,24 @@ def test_delete_non_existant_post_does_not_trigger_an_email(
         )
     assert response.status_code == HTTPStatus.OK
     assert len(mailoutbox) == 0
+
+
+@pytest.mark.django_db
+def test_get_list_of_posts(client):
+    """The response is okay and just contains the list of the posts."""
+    post_1 = PostFactory.create()
+    post_2 = PostFactory.create()
+    response = client.get(reverse("post-list"), headers={"Hx-Request": "true"})
+    assert response.status_code == HTTPStatus.OK
+    assertTemplateUsed(response, "post-list")
+    assertContains(response, f'id="post-{post_1.pk}"')
+    assertContains(response, f'id="post-{post_2.pk}"')
+    assertNotContains(response, "<head>")
+
+
+@pytest.mark.django_db
+def test_get_post_list_must_be_htmx_request(client):
+    """The response is bad for requests without HTMX headers."""
+    response = client.get(reverse("post-list"))
+    assert response.status_code == HTTPStatus.BAD_REQUEST
+    assert response.content == b"Must be an HTMX request."

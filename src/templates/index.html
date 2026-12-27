@@ -10,7 +10,7 @@
   <form
     hx-post="/"
     hx-trigger="submit, keydown[metaKey&&key=='Enter'], keydown[ctrlKey&&key=='Enter']"
-    hx-target="#posts"
+    hx-target="#post-list"
     hx-swap="afterbegin transition:true"
   >
     {% partialdef form %}
@@ -39,41 +39,51 @@
   {% endpartialdef ratelimit-warning %}
   <hr>
 
-  <div id="posts">
-    {% for post in posts %}
-      {% partialdef post %}
-        <div class="post fade-transition">
-          <p class="post-body">
-            {{ post.message }}
-          </p>
-          <div>
-            <ul class="post-footer-items">
-              <li class="timestamp-toggle toggle" title="Click to switch format">
-                <div class="post-timestamp" hidden>
-                  <span class="grayed-out">{{ post.created_at }}</span>
-                </div>
-                <div class="post-timestamp-natural">
-                  <span class="grayed-out">{{ post.created_at|naturaltime:1 }}</span>
-                </div>
-              </li>
-              <li>
-                <button
-                  hx-delete="{% url "post-delete" post.pk %}"
-                  hx-target="closest .post"
-                  hx-swap="outerHTML transition:true"
-                  hx-headers='{"x-csrftoken": "{{ csrf_token }}"}'
-                  class="delete-button"
-                >
-                  Delete
-                </button>
-              </li>
-            </ul>
+  <div
+    id="post-list"
+    hx-get="{% url "post-list" %}"
+    hx-target="this"
+    hx-swap="innerHTML"
+    hx-trigger="every 3s"
+  >
+    {% partialdef post-list %}
+      {% for post in posts %}
+        {% partialdef post %}
+          <div id="post-{{ forloop.counter }}" class="post fade-transition">
+            <p class="post-body">
+              {{ post.message }}
+            </p>
+            <div>
+              <ul class="post-footer-items">
+                <li class="timestamp-toggle toggle" title="Click to switch format">
+                  <div class="post-timestamp" hidden>
+                    <span class="grayed-out">{{ post.created_at }}</span>
+                  </div>
+                  <div class="post-timestamp-natural">
+                    <span class="grayed-out">{{ post.created_at|naturaltime:1 }}</span>
+                  </div>
+                </li>
+                <li>
+                  <button
+                    hx-delete="{% url "post-delete" post.pk %}"
+                    hx-target="closest .post"
+                    hx-swap="outerHTML transition:true"
+                    hx-headers='{"x-csrftoken": "{{ csrf_token }}"}'
+                    class="delete-button"
+                  >
+                    Delete
+                  </button>
+                </li>
+              </ul>
+            </div>
           </div>
-        </div>
-      {% endpartialdef post %}
-      {% partial post %}
-    {% endfor %}
+        {% endpartialdef post %}
+        {% partial post %}
+      {% endfor %}
+    {% endpartialdef post-list %}
+    {% partial post-list %}
   </div>
+
   <script>
     document.addEventListener("click", (event) => {
       const toggleItem = event.target.closest(".timestamp-toggle");
